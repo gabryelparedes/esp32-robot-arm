@@ -1,4 +1,4 @@
-#include <ESP32Servo.h>
+#include <Servo.h>
 
 Servo joint1;
 Servo joint2;
@@ -6,13 +6,15 @@ int j1Angle;
 int j2Angle;
 
 void setup() {
-  joint1.attach(16, 500, 2400);
+  joint1.attach(3);
   joint2.attach(17, 500, 2400);
 
   j1Angle = 90;
   joint1.write(j1Angle);
   j2Angle = 90;
   joint2.write(j2Angle);
+
+  delay(100);
 }
 
 void loop() {
