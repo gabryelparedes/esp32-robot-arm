@@ -1,4 +1,4 @@
-DAY 1 (12/14/2026): arduino day
+**DAY 1 (12/14/2026): arduino day**
 
 All 4 MG90s servos passed the sweep test
 All 6 MG996R servos passed the sweep test
@@ -7,7 +7,7 @@ Rail voltage: 5.59V at rest, 5.30V minimum with one MG996R sweeping
 
 Issues + Fixes: Short at terminal, flaky alligator clips
 
-DAY 2 (12/15/2026): esp day
+**DAY 2 (12/15/2026): esp day**
 
 Both MG90s & MG996R had choppy movement
 
