@@ -19,6 +19,7 @@ void writeServoUs(int pin, int pulseUs) {
 
 // Convert an angle (0–180°) to a pulse width (500–2400 µs)
 void writeAngle(Joint &j, int angle) {
+  angle = constrain(angle, 0, 180);
   writeServoUs(j.pin, 500 + angle * 1900 / 180);
 }
 
