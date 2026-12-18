@@ -9,7 +9,7 @@ Issues + Fixes: Short at terminal, flaky alligator clips
 
 **DAY 2 (12/15/2026): esp day**
 
-Both MG90s & MG996R had choppy movement
+PROBLEM: Both MG90s & MG996R had choppy movement
 
 -> not power: 5.6V measured
 
@@ -32,3 +32,15 @@ MEASUREMENTS:
 -> Signal high level (pin held HIGH): ESP32 3.30 V vs Arduino 4.58 V
 
 ^ LOOK INTO TESTING A LVL SHIFTER (74AHCT125)
+
+**DAY 4 (12/17/2026)**
+
+PROBLEM: Servo movement caused by multiple servo motors blocking one another
+
+FIX: Incremented each one in small degrees one by one to avoid using delay and opted for millis()
+
+PROBLEM: ESP32Servo library broke when trying to use 2 servos at once
+
+FIX: Had AI drive the PWM hardware directly
+
+Measured: 2x MG90s, 2x MG996R, voltage rail at 5.485 V (0.105 V sag)
