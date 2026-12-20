@@ -17,3 +17,4 @@ ESP (l,w, usb overhand)mm: 49.0, 25.5, 0.8
 | Terminal pin spacing  | 5.0 mm   | 5.0 mm        |
 | Cap lead spacing      | 3.6 mm   | 3.5 mm        |
 | Servo header spacing  | plug 2.2–2.5 mm thick | 2.54 mm rows |
+
