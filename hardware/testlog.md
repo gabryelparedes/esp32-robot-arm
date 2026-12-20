@@ -33,7 +33,7 @@ MEASUREMENTS:
 
 ^ LOOK INTO TESTING A LVL SHIFTER (74AHCT125)
 
-**DAY 4 (12/17/2026)**
+**DAY 4 (12/17/2026): multiple servos in tandem**
 
 PROBLEM: Servo movement caused by multiple servo motors blocking one another
 
@@ -41,6 +41,6 @@ FIX: Incremented each one in small degrees one by one to avoid using delay and o
 
 PROBLEM: ESP32Servo library broke when trying to use 2 servos at once
 
-FIX: Had AI drive the PWM hardware directly
+FIX: Had AI create code to drive the PWM hardware directly
 
 Measured: 2x MG90s, 2x MG996R, voltage rail at 5.485 V (0.105 V sag)
