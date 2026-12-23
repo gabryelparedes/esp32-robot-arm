@@ -4,12 +4,14 @@ const int PWM_FREQ = 50;   // 50 Hz → 20 ms period
 const int PWM_BITS = 16;   // 16-bit resolution → ~0.3 µs per tick
 
 struct Joint {
-  int pin;
+  int pin1;
+  int pin2 = -1;
   int curDegree;
   int targetDegree;
   unsigned long lastStep;
   int stepDelay = 20;
   int stepSize = 3;
+  int trim = 0;
 };
 
 // Convert a pulse width in µs to a 16-bit duty value and send it
@@ -21,14 +23,25 @@ void writeServoUs(int pin, int pulseUs) {
 // Convert an angle (0–180°) to a pulse width (500–2400 µs)
 void writeAngle(Joint &j, int angle) {
   angle = constrain(angle, 0, 180);
-  writeServoUs(j.pin, 500 + angle * 1900 / 180);
+  writeServoUs(j.pin1, 500 + angle * 1900 / 180);
+  if(j.pin2 != -1) { 
+    int mirroredAngle = 180 - angle + j.trim;
+    mirroredAngle = constrain(mirroredAngle, 0, 180);
+    writeServoUs(j.pin2, 500 + mirroredAngle * 1900 / 180); 
+  }
 }
 
-void joint(Joint &j, int pin, int cur, int target) {
-  j.pin = pin;
-  ledcAttach(pin, PWM_FREQ, PWM_BITS);
+void joint(Joint &j, int pin1, int pin2, int cur, int target) {
+  if(pin2 != -1) {
+    ledcAttach(pin2, PWM_FREQ, PWM_BITS);
+    j.pin2 = pin2;
+  }
+
+  j.pin1 = pin1;
+  ledcAttach(pin1, PWM_FREQ, PWM_BITS);
   j.curDegree = cur;
   j.targetDegree = target;
+
   j.lastStep = 0;
   writeAngle(j, cur);
 }
@@ -49,15 +62,14 @@ void updateJoint(Joint &j) {
   }
 }
 
-const int NUM_JOINTS = 4;
+const int NUM_JOINTS = 3;
 
 Joint joints[NUM_JOINTS];
 
 void setup() {
-  joint(joints[0], 26, 90, 90);
-  joint(joints[1], 27, 90, 90);
-  joint(joints[2], 32, 90, 90);
-  joint(joints[3], 33, 90, 90);
+  joint(joints[0], 26, -1, 90, 90); // root
+  joint(joints[1], 27, 32, 90, 90); // shoulder
+  joint(joints[2], 33, -1, 90, 90); // elbow
 
   Serial.begin(115200);
 }
